@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Florida RP | GTA VI Roleplay</title>
+    
+    <!-- Polices Google Fonts : Style Vice City Néon + Moderne GTA VI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+    
+    <!-- Icônes FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #090512;
+            --bg-card: rgba(20, 12, 38, 0.72);
+            --neon-pink: #ff2a85;
+            --neon-pink-glow: rgba(255, 42, 133, 0.65);
+            --neon-cyan: #00f0ff;
+            --neon-cyan-glow: rgba(0, 240, 255, 0.5);
+            --sunset-orange: #ff7b00;
+            --sunset-purple: #7928ca;
+            --text-main: #ffffff;
+            --text-muted: #b8b0cc;
+            --border-glass: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 42, 133, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 60%, rgba(0, 240, 255, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(255, 123, 0, 0.12) 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* --- TYPOGRAPHIE VICE CITY NEON --- */
+        .vice-title {
+            font-family: 'Yellowtail', cursive;
+            color: #ff6ec7;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 12px var(--neon-pink),
+                0 0 28px var(--neon-pink),
+                0 0 55px #d4006a,
+                3px 4px 0px #2b0622;
+            letter-spacing: 2px;
+            font-weight: 400;
+            line-height: 1.05;
+        }
+
+        h1, h2, h3, .nav-link, .btn {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- NAVIGATION GLASSMORPHISM --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(9, 5, 18, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logos {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .brand-logos img.gta-logo {
+            height: 44px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(255, 42, 133, 0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logos:hover img.gta-logo {
+            transform: scale(1.05);
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 28px;
+            background: linear-gradient(to bottom, transparent, var(--neon-pink), transparent);
+        }
+
+        .brand-name-mini {
+            font-family: 'Yellowtail', cursive;
+            font-size: 1.65rem;
+            color: #ff6ec7;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+            background: rgba(255, 42, 133, 0.14);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 20%;
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* --- BOUTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, var(--neon-pink), var(--sunset-orange));
+            color: #fff;
+            box-shadow: 0 4px 20px var(--neon-pink-glow);
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(255, 42, 133, 0.9);
+        }
+
+        .btn-cyan {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-cyan:hover {
+            background: var(--neon-cyan);
+            color: #090512;
+            box-shadow: 0 0 25px var(--neon-cyan-glow);
+        }
+
+        /* --- SECTIONS & CONTENEUR --- */
+        main {
+            padding-top: 90px;
+            max-width: 1520px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.45s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HERO / ACCUEIL --- */
+        .hero {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            padding: 70px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #1b0633 0%, #3d125e 45%, #8f1d59 80%, #c94b28 100%);
+            border: 1px solid rgba(255, 42, 133, 0.45);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+            margin-bottom: 50px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 20%, rgba(9, 5, 18, 0.85) 100%);
+            pointer-events: none;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .server-emblem {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--neon-pink);
+            box-shadow: 0 0 35px var(--neon-pink-glow), 0 0 15px var(--neon-cyan-glow);
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+            background-color: #090512;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero h1.vice-title {
+            font-size: clamp(3.6rem, 8vw, 6.2rem);
+            margin-bottom: 10px;
+            transform: rotate(-2deg);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.15);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-size: 1.12rem;
+            color: #e2dcf0;
+            line-height: 1.65;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* --- GRILLE DE CARTES --- */
+        .section-header {
+            margin-bottom: 35px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #fff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 28px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 42, 133, 0.5);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.25), rgba(0, 240, 255, 0.15));
+            border: 1px solid rgba(255, 42, 133, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--neon-cyan);
+            margin-bottom: 18px;
+        }
+
+        .glass-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+
+        /* --- LORE TIMELINE --- */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+            border-left: 2px solid var(--neon-pink);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -41px;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            border: 3px solid var(--bg-dark);
+        }
+
+        .timeline-item p + p {
+            margin-top: 12px;
+        }
+
+        .timeline-item strong {
+            color: #fff;
+        }
+
+        .lore-year {
+            display: inline-block;
+            color: var(--neon-pink);
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .lore-epilogue {
+            border-color: rgba(0, 240, 255, 0.45);
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.16), rgba(20, 12, 38, 0.88));
+        }
+
+        /* --- CARTE INTERACTIVE ZOOM & PAN --- */
+        .map-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .map-frame-slot {
+            width: 100%;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 240, 255, 0.45);
+            background: #120b24;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65);
+        }
+
+        .map-wrapper.dragging {
+            cursor: grabbing;
+        }
+
+        .map-stage {
+            width: 100%;
+            height: 100%;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+
+        .map-stage img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
+        .map-controls {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .map-ctrl-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: rgba(9, 5, 18, 0.88);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+        }
+
+        .map-ctrl-btn:hover {
+            background: var(--neon-cyan);
+            color: #090512;
+        }
+
+        .map-zoom-badge {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            z-index: 20;
+            background: rgba(9, 5, 18, 0.88);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+        }
+
+        .cities-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cities-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .city-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            color: #e2dcf0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .city-btn:hover {
+            border-color: rgba(255, 42, 133, 0.6);
+            background: rgba(255, 42, 133, 0.12);
+            color: #fff;
+        }
+
+        .city-btn.active {
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.28), rgba(0, 240, 255, 0.16));
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+        }
+
+        /* --- PORTRAITS (GOUV & POLICE) --- */
+        .institution-banner {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.15), rgba(20, 12, 38, 0.9));
+            border: 1px solid rgba(255, 42, 133, 0.35);
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 35px;
+        }
+
+        .institution-seal {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f5c542;
+            box-shadow: 0 0 25px rgba(245, 197, 66, 0.35);
+            flex-shrink: 0;
+            background-color: #090512;
+        }
+
+        .member-card {
+            text-align: center;
+        }
+
+        .member-avatar-portrait {
+            width: 170px;
+            max-width: 100%;
+            aspect-ratio: 3 / 4;
+            height: auto;
+            border-radius: 14px;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--neon-cyan);
+            margin: 0 auto 14px;
+            display: block;
+            background: #1d1238;
+        }
+
+        .member-avatar-landscape {
+            width: 220px;
+            max-width: 100%;
+            aspect-ratio: 4 / 3;
+            height: auto;
+            border-radius: 14px;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--neon-cyan);
+            margin: 0 auto 14px;
+            display: block;
+            background: #1d1238;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(255, 42, 133, 0.2);
+            color: #ff6ec7;
+            margin-bottom: 8px;
+        }
+
+        /* --- LECTEUR SPOTIFY FLOTTANT --- */
+        .spotify-dock {
+            position: fixed;
+            bottom: 16px;
+            right: 20px;
+            z-index: 1100;
+            width: 360px;
+            max-width: calc(100vw - 40px);
+            background: rgba(12, 7, 24, 0.92);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--neon-pink);
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 42, 133, 0.3);
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .spotify-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: linear-gradient(90deg, rgba(255, 42, 133, 0.25), rgba(0, 240, 255, 0.15));
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .spotify-header span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+
+        .spotify-header i.fa-spotify {
+            color: #1DB954;
+            font-size: 1.1rem;
+        }
+
+        .spotify-body {
+            height: 152px;
+            transition: height 0.35s ease;
+        }
+
+        .spotify-dock.minimized .spotify-body {
+            height: 0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 920px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px 16px;
+            }
+            main {
+                padding-top: 145px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+            .institution-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand-logos" onclick="showSection('accueil')">
+            <img src="logogta.png" alt="GTA VI" class="gta-logo">
+            <div class="brand-divider"></div>
+            <span class="brand-name-mini">Royal Florida</span>
+        </div>
+
+        <nav>
+            <button class="nav-link active" onclick="showSection('accueil', this)">Accueil</button>
+            <button class="nav-link" onclick="showSection('lore', this)">Lore</button>
+            <button class="nav-link" onclick="showSection('carte', this)">Carte</button>
+            <button class="nav-link" onclick="showSection('gouvernement', this)">Gouvernement</button>
+            <button class="nav-link" onclick="showSection('police', this)">Police</button>
+        </nav>
+
+        <div class="header-actions">
+            <a href="https://discord.gg/bQgebyvAfG" target="_blank" class="btn btn-neon">
+                <i class="fa-brands fa-discord"></i> Discord
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+
+        <!-- 1. SECTION ACCUEIL -->
+        <section id="accueil" class="page-section active">
+            <div class="hero">
+                <img src="logoserv.png" alt="Logo Royal Florida" class="server-emblem">
+                <br>
+                <div class="hero-badge">Serveur Roleplay • État de Floride</div>
+                <h1 class="vice-title">Royal Florida</h1>
+                <p>
+                    Plongez sous les néons brûlants de la côte sud. Entre plages paradisiaques, luxe démesuré, affaires politiques et guerres d'influence dans l'ombre, écrivez votre propre légende sur <strong>Royal Florida</strong>.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://discord.gg/bQgebyvAfG" target="_blank" class="btn btn-neon">
+                        <i class="fa-brands fa-discord"></i> Rejoindre le serveur Discord
+                    </a>
+                    <button onclick="copyServerLink()" class="btn btn-cyan" id="connectBtn">
+                        <i class="fa-solid fa-server"></i> Copier le lien de connexion
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">Pourquoi Royal Florida ?</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-city"></i></div>
+                    <h3>Immersion & Économie Réaliste</h3>
+                    <p>Un système économique équilibré où chaque dollar compte. Créez votre entreprise, investissez dans l'immobilier côtier ou gravissez les échelons de la haute société.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>Institutions & Politique Vivante</h3>
+                    <p>Un gouvernement élu par les citoyens, des lois évolutives, un système judiciaire complet et des forces de l'ordre équipées pour maintenir l'équilibre.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-moon"></i></div>
+                    <h3>L'Ombre des Néons</h3>
+                    <p>Des réseaux clandestins, des courses nocturnes sur Ocean Drive et des territoires disputés où seule la stratégie et la loyauté garantissent la survie.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SECTION LORE -->
+        <section id="lore" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Chroniques historiques d'un nouveau monde</h2>
+                <span style="color: var(--neon-cyan); font-weight: 600;">Lore officiel • GTA VI Roleplay • 2026</span>
+            </div>
+
+            <div class="timeline">
+                <!-- PROLOGUE -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">PROLOGUE • 1874</span>
+                    <h3>Un monde nouveau</h3>
+                    <p>L'histoire de l'Amérique du Nord prit un tournant décisif en 1874, lorsque la monarchie française fut restaurée sous le règne de Charles XI de Bourbon.</p>
+                    <p>À la suite de bouleversements politiques et d'un conflit majeur avec les États-Unis, la Louisiane fut progressivement intégrée au Royaume de France, devenant le point de départ d'une nouvelle présence française sur le continent américain.</p>
+                    <p>Les décennies suivantes furent marquées par des guerres, des alliances et de profondes transformations politiques. De cet héritage naquit finalement le <strong>Royaume de France et des États-Unis</strong>, une monarchie constitutionnelle réunissant les traditions françaises et américaines.</p>
+                    <p>C'est dans ce nouvel ordre mondial que s'inscrit l'histoire de la Floride.</p>
+                </div>
+
+                <!-- CHAPITRE I -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">CHAPITRE I • XVIe – XVIIIe SIÈCLE</span>
+                    <h3>Les origines de la Floride</h3>
+                    <p>Bien avant l'arrivée des Européens, la Floride était habitée par plusieurs peuples autochtones, notamment les Tequestas, les Timucuas et les Apalachees.</p>
+                    <p>Au XVIe siècle, les explorateurs espagnols atteignirent la péninsule et entreprirent sa colonisation. L'Espagne fonda notamment Saint Augustine en 1565, qui devint l'un des premiers établissements européens permanents du continent.</p>
+                    <p>La Floride passa ensuite sous domination britannique en 1763, avant de retourner à l'Espagne en 1783.</p>
+                    <p>Ces changements successifs firent de la péninsule un territoire marqué par plusieurs influences européennes, dont les héritages demeurent visibles dans son histoire et sa culture.</p>
+                </div>
+
+                <!-- CHAPITRE II -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">CHAPITRE II • 1821 – 1845</span>
+                    <h3>L'Amérique et la naissance d'un État</h3>
+                    <p>En 1821, l'Espagne céda officiellement la Floride aux États-Unis. Le territoire fut progressivement organisé et développé, notamment autour de Tallahassee, qui devint sa capitale.</p>
+                    <p>Les décennies suivantes furent marquées par les guerres séminoles, l'expansion territoriale et l'arrivée de nouveaux colons.</p>
+                    <p>En 1845, la Floride devint le vingt-septième État des États-Unis.</p>
+                    <p>Longtemps essentiellement agricole, elle commença progressivement à développer ses infrastructures, son commerce et ses premières grandes agglomérations.</p>
+                    <p>Sa position stratégique, entre l'océan Atlantique, le golfe du Mexique et les Caraïbes, allait bientôt lui conférer une importance considérable.</p>
+                </div>
+
+                <!-- CHAPITRE III -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">CHAPITRE III • FIN XIXe – XXe SIÈCLE</span>
+                    <h3>La naissance de Vice City</h3>
+                    <p>À la fin du XIXe siècle, le sud de la Floride était encore largement rural.</p>
+                    <p>Quelques communautés de pionniers et de commerçants s'étaient installées autour de la baie de Biscayne. Parmi elles figurait un petit établissement qui allait connaître un destin exceptionnel : Vice City.</p>
+                    <p>Le développement du chemin de fer, notamment grâce aux initiatives de Henry Flagler et de Julia Tuttle, permit à la ville de prendre son essor.</p>
+                    <p>À partir de 1896, Vice City connut une croissance rapide. Les infrastructures, les hôtels et les premières grandes opérations immobilières transformèrent progressivement cette petite communauté en une véritable ville.</p>
+                    <p>Au cours du XXe siècle, son développement s'accéléra considérablement. Le tourisme, le commerce maritime et les investissements étrangers attirèrent des populations venues des quatre coins du monde.</p>
+                    <p>Vice City devint progressivement une métropole cosmopolite, dont l'identité fut façonnée par les influences américaines, européennes et caribéennes.</p>
+                </div>
+
+                <!-- CHAPITRE IV -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">CHAPITRE IV • APRÈS-GUERRE – ANNÉES 1980</span>
+                    <h3>L'âge des fortunes et des rivalités</h3>
+                    <p>Après la Seconde Guerre mondiale, la Floride connut une période de forte croissance démographique et économique.</p>
+                    <p>Vice City s'imposa comme une destination touristique internationale et un centre commercial majeur. Les quartiers résidentiels se développèrent, les établissements de prestige se multiplièrent et les grandes fortunes commencèrent à s'y installer.</p>
+                    <p>Sa proximité avec les Caraïbes et l'Amérique latine renforça également son importance dans les échanges internationaux.</p>
+                    <p>Mais cette prospérité attira d'autres intérêts.</p>
+                    <p>Les années 1970 et 1980 furent notamment marquées par l'expansion des réseaux de contrebande et du trafic de stupéfiants. Les organisations criminelles prirent progressivement une place importante dans l'économie souterraine de la région.</p>
+                    <p>Derrière les façades luxueuses, les rivalités entre organisations, les trafics et les affaires clandestines participèrent à forger la réputation de Vice City.</p>
+                    <p>La ville devint alors le symbole d'une Floride où richesse et criminalité pouvaient parfois se côtoyer.</p>
+                </div>
+
+                <!-- CHAPITRE V -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">CHAPITRE V • L'UNION ROYALE</span>
+                    <h3>Le retour de la Couronne</h3>
+                    <p>En 1874, alors que la Floride poursuivait son développement sous administration américaine, la France connaissait un bouleversement historique avec la restauration de la monarchie sous Charles XI de Bourbon.</p>
+                    <p>La nouvelle dynastie entreprit de réorganiser les institutions françaises et de renforcer la présence du royaume sur la scène internationale.</p>
+                    <p>Les tensions avec les États-Unis conduisirent à un conflit majeur, dont les conséquences transformèrent durablement l'équilibre politique du continent.</p>
+                    <p>La Louisiane fut progressivement intégrée au Royaume de France. Au fil des générations, les relations entre les deux puissances évoluèrent jusqu'à aboutir à la création du <strong>Royaume de France et des États-Unis</strong>.</p>
+                    <p>Cette monarchie constitutionnelle devint une puissance majeure en Amérique du Nord.</p>
+                    <p>La Floride conserva son importance stratégique et économique au sein de ce nouvel ordre politique. Son héritage américain demeura profondément présent, tandis que les traditions françaises et monarchiques trouvèrent progressivement leur place dans la société.</p>
+                </div>
+
+                <!-- CHAPITRE VI -->
+                <div class="timeline-item glass-card">
+                    <span class="lore-year">CHAPITRE VI • 2026</span>
+                    <h3>2026 : Un nouvel échiquier</h3>
+                    <p>En 2026, la Floride occupe une position stratégique majeure au sein du continent nord-américain.</p>
+                    <p>Ses infrastructures portuaires et aéroportuaires, son activité touristique et sa proximité avec les Caraïbes et l'Amérique latine en font un territoire incontournable pour les échanges internationaux.</p>
+                    <p>Au cœur de cette région se trouve Vice City, métropole tentaculaire, cosmopolite et prospère.</p>
+                    <p>La ville attire investisseurs, entrepreneurs, familles fortunées et personnalités venues du monde entier. Son marché immobilier, ses établissements financiers et son activité commerciale offrent d'innombrables possibilités.</p>
+                    <p>Mais derrière cette prospérité se jouent également des rivalités considérables.</p>
+                    <p>Les grandes familles cherchent à préserver leur influence, les entreprises se disputent les marchés et les organisations criminelles tentent d'étendre leurs activités.</p>
+                    <p>Le déplacement du centre d'activité vers la Floride ne signifie pas la disparition de Los Santos. L'ancienne métropole de la côte Ouest conserve son importance économique et demeure un centre décisionnel majeur pour les intérêts établis sur le Pacifique.</p>
+                    <p>Cependant, Vice City constitue désormais un nouveau centre de gravité.</p>
+                </div>
+
+                <!-- ÉPILOGUE -->
+                <div class="timeline-item glass-card lore-epilogue">
+                    <span class="lore-year" style="color: var(--neon-cyan);">ÉPILOGUE • AUJOURD'HUI</span>
+                    <h3>Bienvenue en Floride</h3>
+                    <p>En 2026, la Floride est bien davantage qu'une destination ensoleillée.</p>
+                    <p>C'est un territoire d'opportunités, de rivalités et d'ambitions, où se rencontrent les héritages du passé et les réalités du XXIe siècle.</p>
+                    <p>Entre traditions monarchiques, grandes fortunes, ambitions politiques, entreprises florissantes et nouvelles dynasties criminelles, chacun cherche à trouver sa place.</p>
+                    <p>Certains viendront bâtir un empire économique, d'autres rechercheront le pouvoir ou la reconnaissance. D'autres encore tenteront de faire fortune dans l'ombre.</p>
+                    <p>À Vice City, les possibilités sont nombreuses, mais les ambitions se heurtent souvent aux intérêts de ceux qui étaient là avant.</p>
+                    <p style="color: #fff; font-weight: 700; margin-top: 16px;">Une nouvelle page de l'histoire s'ouvre.</p>
+                    <p style="color: #ff6ec7; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.5px;">Bienvenue sur ROYAL FLORIDA.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECTION CARTE -->
+        <section id="carte" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Carte de Royal Florida</h2>
+                <span style="color: var(--text-muted);">Molette / boutons pour zoomer (jusqu'à 500%) • Glisser pour se déplacer</span>
+            </div>
+
+            <div class="map-container">
+                <div class="map-frame-slot" id="mapFrameSlot">
+                    <div class="map-wrapper" id="mapWrapper">
+                        <div class="map-controls">
+                            <button type="button" class="map-ctrl-btn" onclick="zoomStep(0.5)" title="Zoomer"><i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="map-ctrl-btn" onclick="zoomStep(-0.5)" title="Dézoomer"><i class="fa-solid fa-minus"></i></button>
+                            <button type="button" class="map-ctrl-btn" onclick="resetMapView()" title="Réinitialiser la vue"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+
+                        <div class="map-stage" id="mapStage">
+                            <img id="mapImage" src="carte.png" alt="Carte de Royal Florida" onerror="this.src='https://placehold.co/1200x800/140c26/00f0ff?text=Ajoute+ta+carte+(carte.png)'">
+                        </div>
+
+                        <div class="map-zoom-badge" id="mapZoomBadge">Zoom : 100%</div>
+                    </div>
+                </div>
+
+                <div class="cities-panel">
+                    <div class="glass-card" style="padding: 20px;">
+                        <span class="role-badge">Villes de GTA VI</span>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 14px;">Sélectionner une ville</h3>
+                        <div class="cities-list" id="citiesList">
+                            <button type="button" class="city-btn active" onclick="selectCity(0, this)">Vice City</button>
+                            <button type="button" class="city-btn" onclick="selectCity(1, this)">Key Lento</button>
+                            <button type="button" class="city-btn" onclick="selectCity(2, this)">Port Gellhorn</button>
+                            <button type="button" class="city-btn" onclick="selectCity(3, this)">Ambrosia</button>
+                            <button type="button" class="city-btn" onclick="selectCity(4, this)">Hamlet</button>
+                            <button type="button" class="city-btn" onclick="selectCity(5, this)">Belville</button>
+                            <button type="button" class="city-btn" onclick="selectCity(6, this)">Waning Sand</button>
+                            <button type="button" class="city-btn" onclick="selectCity(7, this)">Waston Bay</button>
+                            <button type="button" class="city-btn" onclick="selectCity(8, this)">Capri</button>
+                            <button type="button" class="city-btn" onclick="selectCity(9, this)">SouthWind</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" id="city-details" style="padding: 22px;">
+                        <span class="role-badge" id="city-region">Métropole Côtière</span>
+                        <h3 id="city-title" style="font-size: 1.35rem; margin-bottom: 10px;">Vice City</h3>
+                        <p id="city-desc">
+                            Métropole emblématique du sud de la Floride, célèbre pour ses néons, ses plages animées, son luxe ostentatoire et ses rivalités d'influence.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECTION GOUVERNEMENT -->
+        <section id="gouvernement" class="page-section">
+            <div class="institution-banner">
+                <img src="logo.gouv.png" alt="Sceau Officiel du Gouvernement" class="institution-seal">
+                <div>
+                    <span class="role-badge">Pouvoir Exécutif & Législatif</span>
+                    <h2 class="section-title" style="margin-bottom: 10px;">Gouvernement de Floride</h2>
+                    <p style="color: #e2dcf0; line-height: 1.6;">
+                        <em>« E Pluribus Unum »</em> — L'administration officielle veille à la prospérité économique, à la gestion du budget de l'État, à l'application de la Constitution et à la protection des droits des citoyens.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="glass-card member-card">
+                    <img src="gouv1.png" alt="Gouverneur Général des USA" class="member-avatar-portrait" onerror="this.src='https://placehold.co/240x320/1d1238/ff2a85?text=Gouverneur'">
+                    <span class="role-badge">Gouverneur Général des USA</span>
+                    <h3>Donald J TRUMP</h3>
+                    <p>Chef de l'exécutif et commandant en chef des forces des États-Unis.</p>
+                </div>
+
+                <div class="glass-card member-card">
+                    <img src="gouv2.png" alt="Premier Ministre" class="member-avatar-portrait" onerror="this.src='https://placehold.co/240x320/1d1238/00f0ff?text=Vice-Gouv'">
+                    <span class="role-badge">Premier Ministre des USA</span>
+                    <h3>J.D VANCE</h3>
+                    <p>Chargé des affaires intérieures, des subventions aux entreprises et de la coordination ministérielle.</p>
+                </div>
+
+                <div class="glass-card member-card">
+                    <img src="gouv3.png" alt="Gouverneur de Floride" class="member-avatar-portrait" onerror="this.src='https://placehold.co/240x320/1d1238/ff7b00?text=Gouverneur+FL'">
+                    <span class="role-badge">Gouverneur de Floride</span>
+                    <h3>Ronald DeSantis</h3>
+                    <p>Dirige l'exécutif de l'État de Floride, gère les politiques publiques, le budget de l'État, la Garde nationale et les affaires locales.</p>
+                </div>
+            </div>
+
+            <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h3>Démarches Administratives & Audiences</h3>
+                    <p>Besoin de déclarer une société, de consulter le Code Pénal ou de demander une audience au Capitole ?</p>
+                </div>
+                <a href="https://discord.gg/bQgebyvAfG" target="_blank" class="btn btn-neon">
+                    <i class="fa-solid fa-file-signature"></i> Contacter le Secrétariat sur Discord
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. SECTION POLICE -->
+        <section id="police" class="page-section">
+            <div class="institution-banner" style="border-color: rgba(0, 240, 255, 0.4);">
+                <img src="logopolice.png" alt="Écusson Police" class="institution-seal" style="border-color: var(--neon-cyan);" onerror="this.src='https://placehold.co/150x150/1d1238/00f0ff?text=logopolice.png'">
+                <div>
+                    <span class="role-badge" style="background: rgba(0, 240, 255, 0.2); color: var(--neon-cyan);">Forces de l'Ordre • 911</span>
+                    <h2 class="section-title" style="margin-bottom: 10px;">Vice City Police Department</h2>
+                    <p style="color: #e2dcf0; line-height: 1.6;">
+                        Protéger et servir sur terre, en mer et dans les airs. Nos unités patrouillent 24h/24 pour garantir la sécurité des habitants et lutter contre le crime organisé.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid-4">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-car-on"></i></div>
+                    <h3>Division Patrouille & Autoroute</h3>
+                    <p>Premiers intervenants sur les appels d'urgence 911, contrôle routier, sécurité des plages et maintien de l'ordre public.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3>Bureau des Enquêtes</h3>
+                    <p>Investigations criminelles approfondies, lutte anti-drogue, infiltration et démantèlement des réseaux clandestins.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>NOOSE (Unité d'Élite)</h3>
+                    <p>Force d'intervention tactique lourde déployée lors des prises d'otages, assauts à haut risque et menaces terroristes ou armées majeures.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-helicopter"></i></div>
+                    <h3>Division Aérienne & Maritime</h3>
+                    <p>Soutien héliporté lors des poursuites, surveillance côtière et patrouilles nautiques dans la baie et les marais.</p>
+                </div>
+            </div>
+
+            <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                <div class="glass-card member-card">
+                    <img src="policechef.png" alt="Chef de la Police" class="member-avatar-landscape" onerror="this.src='https://placehold.co/320x240/1d1238/00f0ff?text=Chef+Police'">
+                    <span class="role-badge" style="background: rgba(0, 240, 255, 0.2); color: var(--neon-cyan);">Commissaire de la VCPD</span>
+                    <h3>Paul LAWSON</h3>
+                    <p>Direction générale des opérations et du recrutement de l'Académie de Police.</p>
+                </div>
+
+                <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center;">
+                    <span class="role-badge" style="width: fit-content;">Recrutement Ouvert</span>
+                    <h3 style="margin-bottom: 12px;">Rejoindre l'Académie</h3>
+                    <p style="margin-bottom: 20px;">Vous avez le sens du devoir et souhaitez intégrer les rangs de la police de Royal Florida ? Déposez votre candidature dès maintenant.</p>
+                    <a href="https://discord.gg/bQgebyvAfG" target="_blank" class="btn btn-cyan" style="width: fit-content;">
+                        <i class="fa-solid fa-shield"></i> Postuler via Discord
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LECTEUR SPOTIFY PERSISTANT -->
+    <div class="spotify-dock" id="spotifyDock">
+        <div class="spotify-header" onclick="toggleSpotify()">
+            <span><i class="fa-brands fa-spotify"></i> Radio Royal Florida (Playlist)</span>
+            <i class="fa-solid fa-chevron-down" id="spotifyChevron"></i>
+        </div>
+        <div class="spotify-body">
+            <iframe style="border-radius:0px" 
+                src="https://open.spotify.com/embed/playlist/7wGj4ErW4qCIc4MKs3vwK1?utm_source=generator&theme=0" 
+                width="100%" 
+                height="152" 
+                frameBorder="0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId, btnElement) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            if (btnElement) {
+                document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-link').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent.toLowerCase().includes(sectionId)) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (sectionId === 'carte') {
+                syncMapFrameToImage();
+            }
+        }
+
+        function copyServerLink() {
+            const serverAddress = "connect royalflorida.rp";
+            navigator.clipboard.writeText(serverAddress);
+            const btn = document.getElementById('connectBtn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Lien copié !';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2500);
+        }
+
+        /* --- CARTE INTERACTIVE : GRAND CADRE PLEINE LARGEUR + ZOOM 100% -> 500% --- */
+        const mapFrameSlot = document.getElementById('mapFrameSlot');
+        const mapWrapper = document.getElementById('mapWrapper');
+        const mapStage = document.getElementById('mapStage');
+        const mapImage = document.getElementById('mapImage');
+        const mapZoomBadge = document.getElementById('mapZoomBadge');
+
+        const minZoom = 1; // 100% = toute la carte visible dans le grand cadre
+        const maxZoom = 5; // 500%
+
+        let zoomLevel = minZoom;
+        let panX = 0;
+        let panY = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+
+        function syncMapFrameToImage() {
+            const slotWidth = mapFrameSlot.clientWidth;
+            if (!slotWidth) return;
+
+            const natW = mapImage.naturalWidth || 1200;
+            const natH = mapImage.naturalHeight || 800;
+            const ratio = natH / natW;
+
+            mapWrapper.style.width = `${Math.round(slotWidth)}px`;
+            mapWrapper.style.height = `${Math.round(slotWidth * ratio)}px`;
+
+            applyMapTransform();
+        }
+
+        function clampMapTransform() {
+            const rect = mapWrapper.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+
+            const scaledW = w * zoomLevel;
+            const scaledH = h * zoomLevel;
+
+            const minX = w - scaledW;
+            const minY = h - scaledH;
+
+            if (zoomLevel <= 1) {
+                panX = 0;
+                panY = 0;
+            } else {
+                panX = Math.min(0, Math.max(minX, panX));
+                panY = Math.min(0, Math.max(minY, panY));
+            }
+        }
+
+        function applyMapTransform() {
+            clampMapTransform();
+            mapStage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+            mapZoomBadge.textContent = `Zoom : ${Math.round(zoomLevel * 100)}%`;
+        }
+
+        function zoomAtPoint(newZoom, clientX, clientY) {
+            const clampedZoom = Math.min(maxZoom, Math.max(minZoom, newZoom));
+            if (clampedZoom === zoomLevel) return;
+
+            const rect = mapWrapper.getBoundingClientRect();
+            const px = (clientX ?? rect.left + rect.width / 2) - rect.left;
+            const py = (clientY ?? rect.top + rect.height / 2) - rect.top;
+
+            const ratio = clampedZoom / zoomLevel;
+            panX = px - (px - panX) * ratio;
+            panY = py - (py - panY) * ratio;
+            zoomLevel = clampedZoom;
+
+            applyMapTransform();
+        }
+
+        function zoomStep(delta) {
+            zoomAtPoint(zoomLevel + delta);
+        }
+
+        function resetMapView() {
+            zoomLevel = minZoom;
+            panX = 0;
+            panY = 0;
+            applyMapTransform();
+        }
+
+        mapImage.addEventListener('load', syncMapFrameToImage);
+
+        mapWrapper.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.35 : -0.35;
+            zoomAtPoint(zoomLevel + delta, e.clientX, e.clientY);
+        }, { passive: false });
+
+        mapWrapper.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.map-controls')) return;
+            isDragging = true;
+            mapWrapper.classList.add('dragging');
+            startX = e.clientX - panX;
+            startY = e.clientY - panY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            panX = e.clientX - startX;
+            panY = e.clientY - startY;
+            applyMapTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            mapWrapper.classList.remove('dragging');
+        });
+
+        let lastTouchDist = null;
+        mapWrapper.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.map-controls')) return;
+            if (e.touches.length === 1) {
+                isDragging = true;
+                startX = e.touches[0].clientX - panX;
+                startY = e.touches[0].clientY - panY;
+            } else if (e.touches.length === 2) {
+                isDragging = false;
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                lastTouchDist = Math.hypot(dx, dy);
+            }
+        }, { passive: false });
+
+        mapWrapper.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.map-controls')) return;
+            e.preventDefault();
+            if (e.touches.length === 1 && isDragging) {
+                panX = e.touches[0].clientX - startX;
+                panY = e.touches[0].clientY - startY;
+                applyMapTransform();
+            } else if (e.touches.length === 2 && lastTouchDist) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const dist = Math.hypot(dx, dy);
+                const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                zoomAtPoint(zoomLevel + (dist - lastTouchDist) * 0.01, midX, midY);
+                lastTouchDist = dist;
+            }
+        }, { passive: false });
+
+        mapWrapper.addEventListener('touchend', () => {
+            isDragging = false;
+            lastTouchDist = null;
+        });
+
+        window.addEventListener('resize', syncMapFrameToImage);
+
+        /* --- VILLES DE GTA VI --- */
+        const gtaCities = [
+            {
+                region: "Métropole Côtière",
+                title: "Vice City",
+                desc: "Métropole emblématique du sud de la Floride, célèbre pour ses néons, ses plages animées, son luxe ostentatoire et ses rivalités d'influence."
+            },
+            {
+                region: "Archipel & Keys",
+                title: "Key Lento",
+                desc: "Secteur insulaire et côtier au charme tropical, propice aux escapades maritimes, aux ports de plaisance et aux affaires discrètes."
+            },
+            {
+                region: "Port & Côte Ouest",
+                title: "Port Gellhorn",
+                desc: "Ville portuaire et industrielle marquée par le fret, les chantiers et une activité économique dense tournée vers l'océan."
+            },
+            {
+                region: "Intérieur & Terres",
+                title: "Ambrosia",
+                desc: "Localité de l'intérieur des terres où se croisent routes régionales, zones rurales et réseaux d'échanges locaux."
+            },
+            {
+                region: "Secteur Régional",
+                title: "Hamlet",
+                desc: "Commune à l'ambiance plus calme et locale, offrant un contraste marqué avec l'effervescence des grandes avenues côtières."
+            },
+            {
+                region: "Zone Urbaine / Périphérie",
+                title: "Belville",
+                desc: "Secteur résidentiel et commercial dynamique, reliant les axes principaux de circulation aux quartiers d'activité."
+            },
+            {
+                region: "Littoral & Dunes",
+                title: "Waning Sand",
+                desc: "Zone côtière bordée de sable et de vents marins, idéale pour les déplacements hors des grands axes urbains."
+            },
+            {
+                region: "Baie & Front de Mer",
+                title: "Waston Bay",
+                desc: "Secteur abrité le long de la baie, associant activités nautiques, accès maritime et points de passage stratégiques."
+            },
+            {
+                region: "Riviera & Loisirs",
+                title: "Capri",
+                desc: "Quartier ou station à l'atmosphère balnéaire et chic, prisé pour la détente, les sorties et le tourisme."
+            },
+            {
+                region: "Côte Sud",
+                title: "SouthWind",
+                desc: "Secteur balayé par les brises du sud, alliant paysages côtiers ouverts et routes panoramiques."
+            }
+        ];
+
+        function selectCity(index, btnElement) {
+            document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.getElementById('city-region').textContent = gtaCities[index].region;
+            document.getElementById('city-title').textContent = gtaCities[index].title;
+            document.getElementById('city-desc').textContent = gtaCities[index].desc;
+        }
+
+        function toggleSpotify() {
+            const dock = document.getElementById('spotifyDock');
+            const chevron = document.getElementById('spotifyChevron');
+            dock.classList.toggle('minimized');
+            if (dock.classList.contains('minimized')) {
+                chevron.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                chevron.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+    </script>
+</body>
+</html>
