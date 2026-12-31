@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta name="google-site-verification" content="dhQkF99I7oRusjWpJ3Ov3P8l_Mka2Vls5ZSHRiqctD8" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Royal Florida RP | GTA VI Roleplay</title>
@@ -162,10 +161,10 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 24px;
+            padding: 10px 22px;
             border-radius: 50px;
             font-weight: 800;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             text-decoration: none;
@@ -200,7 +199,7 @@
 
         /* --- SECTIONS & CONTENEUR --- */
         main {
-            padding-top: 90px;
+            padding-top: 84px;
             max-width: 1520px;
             margin: 0 auto;
             padding-left: 20px;
@@ -221,17 +220,17 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- HERO / ACCUEIL --- */
+        /* --- HERO / ACCUEIL (COMPACT) --- */
         .hero {
             position: relative;
-            border-radius: 28px;
+            border-radius: 24px;
             overflow: hidden;
-            padding: 70px 40px;
+            padding: 36px 32px;
             text-align: center;
             background: linear-gradient(135deg, #1b0633 0%, #3d125e 45%, #8f1d59 80%, #c94b28 100%);
             border: 1px solid rgba(255, 42, 133, 0.45);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-            margin-bottom: 50px;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65);
+            margin-bottom: 28px;
         }
 
         .hero::before {
@@ -248,25 +247,25 @@
         }
 
         .server-emblem {
-            width: 170px;
-            height: 170px;
+            width: 116px;
+            height: 116px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--neon-pink);
-            box-shadow: 0 0 35px var(--neon-pink-glow), 0 0 15px var(--neon-cyan-glow);
-            margin-bottom: 20px;
+            box-shadow: 0 0 28px var(--neon-pink-glow), 0 0 12px var(--neon-cyan-glow);
+            margin-bottom: 12px;
             animation: float 4s ease-in-out infinite;
             background-color: #090512;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-6px); }
         }
 
         .hero h1.vice-title {
-            font-size: clamp(3.6rem, 8vw, 6.2rem);
-            margin-bottom: 10px;
+            font-size: clamp(2.8rem, 6vw, 4.4rem);
+            margin-bottom: 6px;
             transform: rotate(-2deg);
         }
 
@@ -275,28 +274,140 @@
             background: rgba(0, 240, 255, 0.15);
             border: 1px solid var(--neon-cyan);
             color: var(--neon-cyan);
-            padding: 6px 18px;
+            padding: 4px 14px;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
         .hero p {
             max-width: 680px;
-            margin: 0 auto 32px;
-            font-size: 1.12rem;
+            margin: 0 auto 18px;
+            font-size: 0.98rem;
             color: #e2dcf0;
-            line-height: 1.65;
+            line-height: 1.5;
         }
 
         .hero-buttons {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- TRAILER ACCUEIL --- */
+        .trailer-section {
+            margin-bottom: 42px;
+        }
+
+        .trailer-section .section-header {
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+        }
+
+        .trailer-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 42, 133, 0.4);
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .trailer-player {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            background: #05030a;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- POST CARDS (CARTES POSTALES VIDÉO) --- */
+        .postcard-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .postcard-city-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: #e2dcf0;
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .postcard-city-btn:hover {
+            border-color: rgba(255, 42, 133, 0.65);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .postcard-city-btn.active {
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.3), rgba(0, 240, 255, 0.18));
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        }
+
+        .postcard-stage-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .postcard-embed-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #05030a;
+            border: 1px solid var(--border-glass);
+        }
+
+        .postcard-embed-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .postcard-footer {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .postcard-credit {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         /* --- GRILLE DE CARTES --- */
@@ -704,11 +815,12 @@
         </div>
 
         <nav>
-            <button class="nav-link active" onclick="showSection('accueil', this)">Accueil</button>
-            <button class="nav-link" onclick="showSection('lore', this)">Lore</button>
-            <button class="nav-link" onclick="showSection('carte', this)">Carte</button>
-            <button class="nav-link" onclick="showSection('gouvernement', this)">Gouvernement</button>
-            <button class="nav-link" onclick="showSection('police', this)">Police</button>
+            <button class="nav-link active" data-section="accueil" onclick="showSection('accueil', this)">Accueil</button>
+            <button class="nav-link" data-section="lore" onclick="showSection('lore', this)">Lore</button>
+            <button class="nav-link" data-section="carte" onclick="showSection('carte', this)">Carte</button>
+            <button class="nav-link" data-section="postcard" onclick="showSection('postcard', this)">Post Card</button>
+            <button class="nav-link" data-section="gouvernement" onclick="showSection('gouvernement', this)">Gouvernement</button>
+            <button class="nav-link" data-section="police" onclick="showSection('police', this)">Police</button>
         </nav>
 
         <div class="header-actions">
@@ -738,6 +850,19 @@
                     <button onclick="copyServerLink()" class="btn btn-cyan" id="connectBtn">
                         <i class="fa-solid fa-server"></i> Copier le lien de connexion
                     </button>
+                </div>
+            </div>
+
+            <div class="trailer-section">
+                <div class="section-header">
+                    <h2 class="section-title">Trailer Officiel</h2>
+                    <span style="color: var(--neon-cyan); font-weight: 600;">Vice City • Royal Florida RP</span>
+                </div>
+                <div class="trailer-card">
+                    <video class="trailer-player" controls preload="metadata" playsinline poster="logoserv.png">
+                        <source src="trailer.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la lecture vidéo HTML5.
+                    </video>
                 </div>
             </div>
 
@@ -922,7 +1047,58 @@
             </div>
         </section>
 
-        <!-- 4. SECTION GOUVERNEMENT -->
+        <!-- 4. SECTION POST CARD (CARTES POSTALES VIDÉO) -->
+        <section id="postcard" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Post Card • Cartes Postales</h2>
+                <span style="color: var(--neon-cyan); font-weight: 600;">Aperçus vidéo • GTA VI</span>
+            </div>
+
+            <div class="postcard-selector" role="tablist" aria-label="Sélectionner une ville pour la carte postale">
+                <button type="button" class="postcard-city-btn active" onclick="selectPostCard('vice-city', this)">
+                    <i class="fa-solid fa-clapperboard"></i> Vice City
+                </button>
+                <button type="button" class="postcard-city-btn" onclick="selectPostCard('port-gellhorn', this)">
+                    <i class="fa-solid fa-clapperboard"></i> Port Gellhorn
+                </button>
+                <button type="button" class="postcard-city-btn" onclick="selectPostCard('ambrosia', this)">
+                    <i class="fa-solid fa-clapperboard"></i> Ambrosia
+                </button>
+                <button type="button" class="postcard-city-btn" onclick="selectPostCard('key-lento', this)">
+                    <i class="fa-solid fa-clapperboard"></i> Key Lento
+                </button>
+            </div>
+
+            <div class="postcard-stage-card">
+                <div class="postcard-embed-wrap">
+                    <iframe
+                        id="postcardIframe"
+                        src="https://www.youtube.com/embed/FYBkGz0MPLE?playsinline=1&modestbranding=1&rel=0"
+                        title="Carte postale vidéo - Vice City"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="postcard-footer">
+                    <div>
+                        <span class="role-badge">Carte Postale</span>
+                        <h3 id="postcardCityTitle" style="font-size: 1.35rem; margin-bottom: 4px;">Vice City</h3>
+                        <p class="postcard-credit">
+                            <i class="fa-brands fa-youtube" style="color: #ff2a85;"></i>
+                            Vidéo réalisée par <strong style="color: #fff;">Captured by AZ</strong>
+                        </p>
+                    </div>
+
+                    <a id="postcardSourceLink" href="https://youtu.be/FYBkGz0MPLE?si=aYlHsVFH45dObxsE" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+                        <i class="fa-brands fa-youtube"></i> Voir sur YouTube
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SECTION GOUVERNEMENT -->
         <section id="gouvernement" class="page-section">
             <div class="institution-banner">
                 <img src="logo.gouv.png" alt="Sceau Officiel du Gouvernement" class="institution-seal">
@@ -969,7 +1145,7 @@
             </div>
         </section>
 
-        <!-- 5. SECTION POLICE -->
+        <!-- 6. SECTION POLICE -->
         <section id="police" class="page-section">
             <div class="institution-banner" style="border-color: rgba(0, 240, 255, 0.4);">
                 <img src="logopolice.png" alt="Écusson Police" class="institution-seal" style="border-color: var(--neon-cyan);" onerror="this.src='https://placehold.co/150x150/1d1238/00f0ff?text=logopolice.png'">
@@ -1060,16 +1236,53 @@
                 btnElement.classList.add('active');
             } else {
                 document.querySelectorAll('.nav-link').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.textContent.toLowerCase().includes(sectionId)) {
-                        btn.classList.add('active');
-                    }
+                    btn.classList.toggle('active', btn.dataset.section === sectionId);
                 });
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (sectionId === 'carte') {
                 syncMapFrameToImage();
             }
+        }
+
+        /* --- POST CARD VIDÉOS (CAPTURED BY AZ) --- */
+        const postCards = {
+            'vice-city': {
+                title: 'Vice City',
+                videoId: 'FYBkGz0MPLE',
+                sourceUrl: 'https://youtu.be/FYBkGz0MPLE?si=aYlHsVFH45dObxsE'
+            },
+            'port-gellhorn': {
+                title: 'Port Gellhorn',
+                videoId: 'EMOkDF6SHwc',
+                sourceUrl: 'https://youtu.be/EMOkDF6SHwc?si=l6dKlV9yTBO7e_64'
+            },
+            'ambrosia': {
+                title: 'Ambrosia',
+                videoId: 'vygKzsWgwho',
+                sourceUrl: 'https://youtu.be/vygKzsWgwho?si=KfO-ZbiGCgzqHq76'
+            },
+            'key-lento': {
+                title: 'Key Lento',
+                videoId: 'MPYtvkUGPA8',
+                sourceUrl: 'https://youtu.be/MPYtvkUGPA8?si=TtXuFmlcNPlgK8Hb'
+            }
+        };
+
+        function selectPostCard(cityKey, btnElement) {
+            const card = postCards[cityKey];
+            if (!card) return;
+
+            document.querySelectorAll('.postcard-city-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            const iframe = document.getElementById('postcardIframe');
+            iframe.src = `https://www.youtube.com/embed/${card.videoId}?playsinline=1&modestbranding=1&rel=0`;
+            iframe.title = `Carte postale vidéo - ${card.title}`;
+
+            document.getElementById('postcardCityTitle').textContent = card.title;
+            const link = document.getElementById('postcardSourceLink');
+            link.href = card.sourceUrl;
         }
 
         function copyServerLink() {
